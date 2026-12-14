@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velora Sweet Moments — Un pequeño lujo, un gran antojo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crema: #faf5ef;
+      --crema-oscuro: #f1e6db;
+      --rosa-palo: #e3bdb0;
+      --cafe: #4b2c20;
+      --cafe-oscuro: #2f1a12;
+      --dorado: #c59b5f;
+      --texto: #2e2420;
+      --suave: #695851;
+      --blanco: #ffffff;
+      --borde: #ead8c9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--crema);
+      color: var(--texto);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Barra superior */
+    .topbar {
+      background-color: var(--cafe-oscuro);
+      color: var(--crema);
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 0.5rem 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--borde);
+      padding: 1rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .brand-name {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--cafe);
+      letter-spacing: 0.06em;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--dorado);
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--texto);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--cafe);
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 999px;
+      padding: 0.8rem 1.6rem;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: var(--cafe);
+      color: var(--blanco);
+      border: 1px solid var(--cafe);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--cafe-oscuro);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--cafe);
+      border: 1.5px solid var(--cafe);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--crema-oscuro);
+    }
+
+    /* Portada principal */
+    .hero {
+      padding: 4.5rem 6%;
+      background: linear-gradient(135deg, var(--crema) 0%, var(--crema-oscuro) 100%);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      align-items: center;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background-color: var(--blanco);
+      color: var(--cafe);
+      border: 1px solid var(--rosa-palo);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      line-height: 1.05;
+      color: var(--cafe-oscuro);
+      margin-bottom: 1rem;
+    }
+
+    .slogan {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--cafe);
+      margin-bottom: 1rem;
+    }
+
+    .hero p.lead {
+      color: var(--suave);
+      font-size: 1rem;
+      max-width: 54ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-panel {
+      background-color: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 14px 35px rgba(75, 44, 32, 0.08);
+    }
+
+    .hero-panel-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--dorado);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-panel h2 {
+      font-size: 2rem;
+      color: var(--cafe);
+      margin-bottom: 0.75rem;
+      line-height: 1.15;
+    }
+
+    .hero-panel p {
+      color: var(--suave);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    .highlight-box {
+      background: var(--crema);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 0.85rem 0.5rem;
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--cafe);
+    }
+
+    .highlight-box span {
+      font-size: 0.78rem;
+      color: var(--suave);
+    }
+
+    /* Secciones */
+    section {
+      padding: 4.5rem 6%;
+    }
+
+    .section-header {
+      max-width: 65ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--dorado);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      color: var(--cafe-oscuro);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--suave);
+    }
+
+    /* Productos */
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .producto-card {
+      background-color: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(75, 44, 32, 0.05);
+    }
+
+    .tag-linea {
+      align-self: flex-start;
+      background-color: var(--crema-oscuro);
+      color: var(--cafe);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .producto-card h3 {
+      font-size: 1.85rem;
+      color: var(--cafe-oscuro);
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+    }
+
+    .producto-sub {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--dorado);
+      margin-bottom: 0.9rem;
+    }
+
+    .producto-card p {
+      color: var(--suave);
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .producto-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--borde);
+    }
+
+    .precio {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cafe);
+    }
+
+    .link-pedir {
+      color: var(--cafe);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .link-pedir:hover {
+      text-decoration: underline;
+    }
+
+    /* Historia, Misión y Visión */
+    .marca-banda {
+      background-color: var(--crema-oscuro);
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .mv-card {
+      background-color: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+
+    .mv-card h3 {
+      font-size: 1.9rem;
+      color: var(--cafe);
+      margin-bottom: 0.75rem;
+    }
+
+    .mv-card p {
+      color: var(--suave);
+      font-size: 0.95rem;
+    }
+
+    /* Valores */
+    .valores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .valor-item {
+      background-color: var(--blanco);
+      border-left: 4px solid var(--dorado);
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 4px 14px rgba(75, 44, 32, 0.04);
+    }
+
+    .valor-item h3 {
+      font-size: 1.5rem;
+      color: var(--cafe);
+      margin-bottom: 0.35rem;
+    }
+
+    .valor-item p {
+      font-size: 0.9rem;
+      color: var(--suave);
+    }
+
+    /* Pedidos y Guayaquil */
+    .pedido-box {
+      background-color: var(--cafe-oscuro);
+      color: var(--crema);
+      border-radius: 24px;
+      padding: 3rem 2.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .pedido-box h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--blanco);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .pedido-box p {
+      color: #e9dcd2;
+      font-size: 0.96rem;
+    }
+
+    .pedido-acciones {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+
+    .btn-claro {
+      background-color: var(--rosa-palo);
+      color: var(--cafe-oscuro);
+      font-weight: 700;
+    }
+
+    .btn-claro:hover {
+      background-color: #edd0c5;
+    }
+
+    .contacto-dato {
+      font-size: 0.9rem;
+      color: #e9dcd2;
+    }
+
+    footer {
+      background-color: var(--crema-oscuro);
+      border-top: 1px solid var(--borde);
+      padding: 2rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--suave);
+    }
+
+    @media (max-width: 640px) {
+      .highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    Entregas a domicilio en toda la zona urbana de Guayaquil · Pedidos directos
+  </div>
+
+  <header>
+    <a href="#inicio" class="brand">
+      <span class="brand-name">VELORA</span>
+      <span class="brand-sub">Sweet Moments</span>
+    </a>
+    <nav>
+      <a href="#productos">Productos</a>
+      <a href="#nosotros">Misión y Visión</a>
+      <a href="#valores">Valores</a>
+      <a href="#pedidos" class="btn btn-primary">Pedir ahora</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Postres y bebidas artesanales · Guayaquil</span>
+        <h1>Momentos dulces hechos con detalle artesanal.</h1>
+        <p class="slogan">“Un pequeño lujo, un gran antojo”</p>
+        <p class="lead">
+          Velora elabora y comercializa chocolates rellenos de autor, rollos de canela con sabores
+          ecuatorianos y sodas saborizadas de preparación propia, pensados para destacar en cada
+          antojo, tarde especial o celebración.
+        </p>
+        <div class="hero-actions">
+          <a href="#productos" class="btn btn-primary">Ver catálogo</a>
+          <a href="#nosotros" class="btn btn-outline">Conocer Velora</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-panel-badge">Identidad de marca</div>
+        <h2>Dulzura, elegancia y creatividad</h2>
+        <p>
+          Cada pedido se prepara por lotes con ingredientes seleccionados, empaques cuidados en tonos
+          crema, rosa palo y café con detalles dorados, y atención directa desde Guayaquil.
+        </p>
+        <div class="highlights">
+          <div class="highlight-box">
+            <strong>3 líneas</strong>
+            <span>Temptations, Roots y Fizz</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Guayaquil</strong>
+            <span>Zona urbana a domicilio</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Artesanal</strong>
+            <span>Preparación por lotes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos">
+      <div class="section-header">
+        <div class="section-tag">Nuestros productos</div>
+        <h2>Tres líneas creadas para antojos y celebraciones</h2>
+        <p>
+          Combina texturas, sabores artesanales y presentaciones prácticas en formato individual o
+          para compartir.
+        </p>
+      </div>
+
+      <div class="productos-grid">
+        <article class="producto-card">
+          <div>
+            <span class="tag-linea">Velora Temptations</span>
+            <h3>Bombones de Chocolate</h3>
+            <div class="producto-sub">Chocolates rellenos de autor</div>
+            <p>
+              Bombones y chocolates artesanales con rellenos creativos y acabados cuidados,
+              diseñados para regalar o darte un gusto especial.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="precio">Desde USD 2,99</span>
+            <a href="#pedidos" class="link-pedir">Pedir →</a>
+          </div>
+        </article>
+
+        <article class="producto-card">
+          <div>
+            <span class="tag-linea">Velora Roots</span>
+            <h3>Rollos de Canela</h3>
+            <div class="producto-sub">Sabores ecuatorianos y cremas especiales</div>
+            <p>
+              Rollos suaves y aromáticos elaborados con combinaciones de sabores inspiradas en
+              nuestras raíces y glaseados cremosos.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="precio">Desde USD 3,50</span>
+            <a href="#pedidos" class="link-pedir">Pedir →</a>
+          </div>
+        </article>
+
+        <article class="producto-card">
+          <div>
+            <span class="tag-linea">Velora Fizz</span>
+            <h3>Sodas Saborizadas</h3>
+            <div class="producto-sub">Bebidas refrescantes de preparación propia</div>
+            <p>
+              Sodas y limonadas refrescantes preparadas al estilo de la casa con frutas y sabores
+              vibrantes para acompañar tus postres.
+            </p>
+          </div>
+          <div class="producto-footer">
+            <span class="precio">Desde USD 1,50</span>
+            <a href="#pedidos" class="link-pedir">Pedir →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="nosotros" class="marca-banda">
+      <div class="section-header">
+        <div class="section-tag">Sobre Velora</div>
+        <h2>Nuestro propósito y proyección</h2>
+        <p>
+          Un emprendimiento nacido en Guayaquil con enfoque en calidad, estética y cercanía con
+          quienes disfrutan de lo artesanal.
+        </p>
+      </div>
+
+      <div class="mv-grid">
+        <article class="mv-card">
+          <h3>Misión</h3>
+          <p>
+            Elaborar y comercializar postres artesanales y bebidas refrescantes en la ciudad de
+            Guayaquil a través de Velora Temptations, Velora Roots y Velora Fizz, mediante
+            combinaciones innovadoras de sabores, ingredientes seleccionados y presentaciones creativas
+            que destaquen en cada antojo o celebración.
+          </p>
+        </article>
+
+        <article class="mv-card">
+          <h3>Visión (2031)</h3>
+          <p>
+            Consolidarnos como una marca reconocida en el mercado de postres artesanales y bebidas
+            refrescantes en Guayaquil, operando nuestro primer local físico propio en un punto
+            estratégico de la ciudad mediante el crecimiento de nuestras ventas, nuevos sabores y una
+            gestión sostenible.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="valores">
+      <div class="section-header">
+        <div class="section-tag">Cultura y principios</div>
+        <h2>Valores que guían cada entrega</h2>
+        <p>
+          Principios que orientan la preparación, el empaque, la atención al cliente y el trabajo de
+          nuestro equipo.
+        </p>
+      </div>
+
+      <div class="valores-grid">
+        <div class="valor-item">
+          <h3>Creatividad</h3>
+          <p>Innovación constante en sabores, rellenos, coberturas y presentaciones.</p>
+        </div>
+        <div class="valor-item">
+          <h3>Calidad</h3>
+          <p>Insumos seleccionados, recetas estandarizadas y cuidado en cada acabado.</p>
+        </div>
+        <div class="valor-item">
+          <h3>Responsabilidad</h3>
+          <p>Higiene estricta en la manipulación de alimentos, empaque seguro y puntualidad.</p>
+        </div>
+        <div class="valor-item">
+          <h3>Compromiso</h3>
+          <p>Constancia y dedicación en cada lote de producción para cumplir con nuestros clientes.</p>
+        </div>
+        <div class="valor-item">
+          <h3>Trabajo en equipo</h3>
+          <p>Coordinación cercana entre producción, marketing, logística y finanzas.</p>
+        </div>
+        <div class="valor-item">
+          <h3>Orientación al cliente</h3>
+          <p>Escucha activa para mejorar sabores, porciones y experiencia de compra.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pedidos">
+      <div class="pedido-box">
+        <div>
+          <div class="section-tag" style="color: var(--rosa-palo);">Pedidos directos</div>
+          <h2>Haz tu pedido en Guayaquil</h2>
+          <p>
+            Escríbenos para consultar disponibilidad, sabores del lote y coordinación de entrega a
+            domicilio en la zona urbana de Guayaquil.
+          </p>
+        </div>
+
+        <div class="pedido-acciones">
+          <a
+            href="https://wa.me/593987654321?text=Hola%20Velora%20Sweet%20Moments%2C%20quiero%20hacer%20un%20pedido"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-claro"
+          >
+            Pedir por WhatsApp
+          </a>
+          <div class="contacto-dato">
+            WhatsApp: 098 765 4321 · Instagram y TikTok: @velora.ec
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>Velora Sweet Moments</strong> — Postres y bebidas artesanales · Guayaquil, Ecuador
+    </div>
+    <div>
+      Un pequeño lujo, un gran antojo
+    </div>
+  </footer>
+</body>
+</html>
